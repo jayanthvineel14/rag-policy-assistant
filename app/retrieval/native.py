@@ -3,6 +3,7 @@
 `make native` builds build/libfastscore.so. When it is present, scoring uses
 it; otherwise NumPy gives identical results.
 """
+
 from __future__ import annotations
 
 import ctypes

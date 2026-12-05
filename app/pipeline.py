@@ -1,4 +1,5 @@
 """Wires loading, indexing, retrieval, guardrails and generation together."""
+
 from __future__ import annotations
 
 import logging
@@ -88,7 +89,13 @@ class RagPipeline:
         text = "".join(tokens)
         used = {int(n) for n in re.findall(r"\[(\d+)\]", text)}
         citations = [
-            {"n": i, "doc_id": h.chunk.doc_id, "title": h.chunk.title, "section": h.chunk.section, "chunk_id": h.chunk.chunk_id}
+            {
+                "n": i,
+                "doc_id": h.chunk.doc_id,
+                "title": h.chunk.title,
+                "section": h.chunk.section,
+                "chunk_id": h.chunk.chunk_id,
+            }
             for i, h in enumerate(hits, 1)
             if i in used
         ]

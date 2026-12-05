@@ -3,6 +3,7 @@
 Keeping the heading path on every chunk gives the retriever and the citation
 a human-readable anchor ("Billing > Weekly plans") instead of a raw offset.
 """
+
 from __future__ import annotations
 
 import re

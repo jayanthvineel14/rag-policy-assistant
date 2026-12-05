@@ -1,4 +1,5 @@
 """The C scorer must agree exactly with NumPy. Builds the library if a compiler is available."""
+
 import importlib
 import shutil
 import subprocess
@@ -18,7 +19,9 @@ def native():
         if not cc:
             pytest.skip("no C compiler available")
         LIB.parent.mkdir(exist_ok=True)
-        subprocess.run([cc, "-O3", "-shared", "-fPIC", "-o", str(LIB), str(ROOT / "native" / "fastscore.c")], check=True)
+        subprocess.run(
+            [cc, "-O3", "-shared", "-fPIC", "-o", str(LIB), str(ROOT / "native" / "fastscore.c")], check=True
+        )
     import app.retrieval.native as mod
 
     return importlib.reload(mod)

@@ -4,6 +4,7 @@
 character n-grams hashed into a fixed vector). It keeps local development,
 tests and CI fast and offline. `OpenAIEmbedder` is the production option.
 """
+
 from __future__ import annotations
 
 import hashlib

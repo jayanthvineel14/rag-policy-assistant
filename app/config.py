@@ -1,4 +1,5 @@
 """Runtime settings, read once from environment variables."""
+
 from __future__ import annotations
 
 import os
@@ -14,9 +15,9 @@ class Settings:
     embedding_provider: str = os.getenv("EMBEDDING_PROVIDER", "hashing")  # hashing | openai
     openai_api_key: str | None = os.getenv("OPENAI_API_KEY")
     anthropic_api_key: str | None = os.getenv("ANTHROPIC_API_KEY")
-    openai_chat_model: str = os.getenv("OPENAI_CHAT_MODEL", "gpt-4o-mini")
+    openai_chat_model: str = os.getenv("OPENAI_CHAT_MODEL", "gpt-5.4-mini")
     openai_embedding_model: str = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
-    anthropic_model: str = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-5")
+    anthropic_model: str = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
     chunk_max_words: int = int(os.getenv("CHUNK_MAX_WORDS", "160"))
     chunk_overlap_words: int = int(os.getenv("CHUNK_OVERLAP_WORDS", "30"))
     top_k: int = int(os.getenv("TOP_K", "4"))

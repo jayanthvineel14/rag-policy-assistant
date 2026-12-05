@@ -1,4 +1,5 @@
 """Okapi BM25 over chunk text, used as the keyword half of hybrid search."""
+
 from __future__ import annotations
 
 import math

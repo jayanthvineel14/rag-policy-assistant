@@ -9,6 +9,7 @@ Each file may start with:
     updated: 2026-09-14
     ---
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass

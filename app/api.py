@@ -1,4 +1,5 @@
 """HTTP API: JSON answers, server-sent event streaming, health and reindex."""
+
 from __future__ import annotations
 
 import json
@@ -43,8 +44,14 @@ async def trace(request: Request, call_next):
     start = time.perf_counter()
     response = await call_next(request)
     response.headers["x-request-id"] = rid
-    log.info("%s %s %s %dms rid=%s", request.method, request.url.path, response.status_code,
-             int((time.perf_counter() - start) * 1000), rid)
+    log.info(
+        "%s %s %s %dms rid=%s",
+        request.method,
+        request.url.path,
+        response.status_code,
+        int((time.perf_counter() - start) * 1000),
+        rid,
+    )
     return response
 
 

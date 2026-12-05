@@ -4,6 +4,7 @@
 - Retrieved text is treated as data: lines that look like instructions to the
   model are dropped before the prompt is built.
 """
+
 from __future__ import annotations
 
 import re

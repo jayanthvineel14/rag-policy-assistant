@@ -1,6 +1,7 @@
 """Hybrid retrieval: BM25 + vector similarity, fused with Reciprocal Rank Fusion,
 filtered by the caller's access level, then reranked.
 """
+
 from __future__ import annotations
 
 import json

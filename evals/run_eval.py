@@ -9,6 +9,7 @@ Metrics
 
 Run: python -m evals.run_eval  (exit code 1 if a threshold is missed, for CI)
 """
+
 from __future__ import annotations
 
 import json
@@ -20,7 +21,13 @@ from app.config import settings
 from app.generation.generator import NO_ANSWER
 from app.pipeline import RagPipeline
 
-THRESHOLDS = {"retrieval_recall@k": 0.9, "mrr": 0.7, "answer_term_hit": 0.85, "citation_precision": 0.85, "abstention": 1.0}
+THRESHOLDS = {
+    "retrieval_recall@k": 0.9,
+    "mrr": 0.7,
+    "answer_term_hit": 0.85,
+    "citation_precision": 0.85,
+    "abstention": 1.0,
+}
 GOLDEN = Path(__file__).with_name("golden.jsonl")
 
 
