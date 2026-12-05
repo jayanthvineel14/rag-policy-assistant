@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Assistant</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#f7f8fa, #12161c); --card: light-dark(#fff, #1b2129); --ink: light-dark(#14202b, #e5ebf0); --mut: light-dark(#5b6b78, #98a6b3); --acc: #0b6bcb; --line: light-dark(#dde3e9, #2a333d); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p.sub { margin: 0 0 20px; color: var(--mut); }
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input, select, button { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  input { flex: 1 1 320px; }
+  button { background: var(--acc); color: #fff; border-color: var(--acc); cursor: pointer; }
+  .answer { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-height: 80px; white-space: pre-wrap; }
+  .sources { margin-top: 12px; color: var(--mut); font-size: 14px; }
+  .sources li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Policy Assistant</h1>
+  <p class="sub">Answers come only from the indexed policy documents, with numbered citations.</p>
+  <form id="f">
+    <input id="q" placeholder="e.g. How is a weekly premium calculated?" required minlength="3" autocomplete="off">
+    <select id="access" aria-label="Access level">
+      <option value="public">Public</option>
+      <option value="internal">Internal</option>
+      <option value="restricted">Restricted</option>
+    </select>
+    <button>Ask</button>
+  </form>
+  <div class="answer" id="answer" aria-live="polite"></div>
+  <ol class="sources" id="sources"></ol>
+</main>
+<script>
+  const f = document.getElementById('f'), out = document.getElementById('answer'), src = document.getElementById('sources');
+  let es;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    es?.close();
+    out.textContent = ''; src.innerHTML = '';
+    const params = new URLSearchParams({ question: document.getElementById('q').value, access: document.getElementById('access').value });
+    es = new EventSource('/ask/stream?' + params);
+    es.addEventListener('sources', (ev) => {
+      for (const s of JSON.parse(ev.data)) {
+        const li = document.createElement('li');
+        li.textContent = `${s.title} > ${s.section}`;
+        src.appendChild(li);
+      }
+    });
+    es.onmessage = (ev) => { out.textContent += JSON.parse(ev.data); };
+    es.addEventListener('done', () => es.close());
+    es.onerror = () => { es.close(); if (!out.textContent) out.textContent = 'Something went wrong. Please try again.'; };
+  });
+</script>
+</body>
+</html>
