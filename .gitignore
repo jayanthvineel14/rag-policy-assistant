@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/index.json
+data/eval-index.json
+tests/.test-index.json
+.env
+build/
