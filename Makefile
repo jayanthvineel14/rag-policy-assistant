@@ -13,7 +13,7 @@ eval:
 	python -m evals.run_eval
 
 docker:
-	docker build -t rag-policy-assistant . && docker run --rm -p 8000:8000 rag-policy-assistant
+	docker compose up --build
 
 native:
 	mkdir -p build && $(CC) -O3 -shared -fPIC -o build/libfastscore.so native/fastscore.c

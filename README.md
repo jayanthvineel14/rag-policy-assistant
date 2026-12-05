@@ -49,7 +49,13 @@ make eval           # quality gate
 bash scripts/smoke.sh
 ```
 
-Or with Docker: `make docker`.
+### With Docker
+
+```bash
+docker compose up --build        # http://127.0.0.1:8000
+```
+
+The image is multi-stage: the build stage installs dependencies and compiles the C scorer, the runtime stage has no compiler, runs as a non-root user with a read-only root filesystem, keeps the index on a named volume and reports health through `/health`. Pass `LLM_PROVIDER` and an API key as environment variables to use a hosted model. CI lints the Dockerfile, builds the image, starts it and asks a real question before the job passes.
 
 ### API
 
