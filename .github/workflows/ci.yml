@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - name: Build native scorer
+        run: make native
+      - run: pytest -q
+      - name: Retrieval and answer quality gate
+        run: python -m evals.run_eval
+      - name: End-to-end smoke test
+        run: bash scripts/smoke.sh
+      - name: Shell lint
+        run: shellcheck scripts/*.sh
