@@ -1,0 +1,14 @@
+{"question": "How is the weekly payment amount calculated?", "access": "public", "expected_doc": "billing-frequency", "expected_terms": ["52"]}
+{"question": "What happens to rounding differences on bi-weekly plans?", "access": "public", "expected_doc": "billing-frequency", "expected_terms": ["final payment"]}
+{"question": "How many days is the grace period for a missed payment?", "access": "public", "expected_doc": "billing-frequency", "expected_terms": ["30"]}
+{"question": "Which day is the monthly payment taken if the month has no 31st?", "access": "public", "expected_doc": "billing-frequency", "expected_terms": ["last day"]}
+{"question": "How is a premium prorated in a leap year?", "access": "public", "expected_doc": "billing-frequency", "expected_terms": ["366"]}
+{"question": "What age range is eligible for the Standard plan?", "access": "internal", "expected_doc": "eligibility-rules", "expected_terms": ["18", "74"]}
+{"question": "Who can get a 5 year plan term?", "access": "internal", "expected_doc": "eligibility-rules", "expected_terms": ["65"]}
+{"question": "When is a health questionnaire required for coverage?", "access": "internal", "expected_doc": "eligibility-rules", "expected_terms": ["250,000"]}
+{"question": "How far in the future can the effective date be?", "access": "internal", "expected_doc": "eligibility-rules", "expected_terms": ["60 days"]}
+{"question": "How long do I have to submit a claim after an incident?", "access": "public", "expected_doc": "claims-process", "expected_terms": ["90 days"]}
+{"question": "How long does a claim over 25,000 dollars take to review?", "access": "public", "expected_doc": "claims-process", "expected_terms": ["20 business days"]}
+{"question": "How do I appeal a declined claim?", "access": "public", "expected_doc": "claims-process", "expected_terms": ["60 days"]}
+{"question": "How many days of backdating can a senior underwriter approve?", "access": "restricted", "expected_doc": "underwriting-exceptions", "expected_terms": ["15 days"]}
+{"question": "What is the capital of France?", "access": "public", "expected_doc": null, "expected_terms": []}
